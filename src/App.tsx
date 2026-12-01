@@ -28,7 +28,7 @@ function deleteTransaction(id: string) {
       
   <div className='App-layout'> 
     <aside className='side'>
-        <img src='./assets/Element 2.png' alt='Logo' style={{ width: '100%' }} />
+        <img src={logo} alt='Logo' style={{ width: '100%' }} />
 
       <nav className='side-nav'> 
         <NavLink to="/" end> Dashboard</NavLink>
