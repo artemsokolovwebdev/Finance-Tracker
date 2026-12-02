@@ -32,22 +32,21 @@ function Analytics ({transactions}: AnalyticsProps) {
         value: Number(value.toFixed(2))
 
     }))
-    if (chartData.length === 0 ){
-        return <p>"No expenses yet"</p>
-    } 
+    
     // objekt income 
     const incomeData = Object.entries(totalIncome).map(([name, value]) => ({
         name,
         value: Number(value.toFixed(2))
 
     }))
-    if (incomeData.length === 0 ){
-        return <p>"No income yet"</p>
-    } 
+    
 
     return (
     <div className='analytics'> 
         <h3> Expenses </h3>
+        { chartData.length === 0 ? (
+            <p className='error'>No expense data available</p>
+        ) :  ( 
         <ResponsiveContainer width="100%" height={300}>
         <PieChart>
         <Pie
@@ -68,8 +67,12 @@ function Analytics ({transactions}: AnalyticsProps) {
         <Legend />
         </PieChart>
         </ResponsiveContainer>
+        )}
 
          <h3>Income</h3>
+         { incomeData.length === 0 ? (
+            <p className='error'>No income data available</p>
+        ) :  (
         <ResponsiveContainer width="100%" height={300}>
         <PieChart>
         <Pie
@@ -90,6 +93,7 @@ function Analytics ({transactions}: AnalyticsProps) {
         <Legend />
         </PieChart>
         </ResponsiveContainer>
+        )}
     </div>
     )
     

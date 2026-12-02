@@ -1,6 +1,6 @@
 import type { Currency, Transaction} from '../tape'
 import {formatCurrency} from '../utils/formaters'
-
+import { useState } from 'react'
 interface BalanceSummaryProps {
     transactions: Transaction[]; 
 }
@@ -14,6 +14,8 @@ export const exchangeRates: Record<Currency, number> = {
 
 function BalanceSummary({transactions }:BalanceSummaryProps) { 
     // Kontostand
+    // auswahl der währung
+    const [baseCurrency, setBaseCurrency] = useState<Currency>('EUR');
 
   const totalBalanceInEUR = transactions.reduce((acc, tx) => {
     const rate = exchangeRates[tx.currency || 'EUR'] || 1;
@@ -30,19 +32,25 @@ function BalanceSummary({transactions }:BalanceSummaryProps) {
     const expense = transactions.reduce((acc, tx) => {
     const rate = exchangeRates[tx.currency || 'EUR'] || 1;
     const amountInEUR = tx.amount * rate; 
-    return tx.type === 'expense' ? acc - amountInEUR : acc
+    return tx.type === 'expense' ? acc + amountInEUR : acc
     }, 0);
     
     
 
     return (
-        <div className='BalanceSummary'> 
+        <div className='BalanceSummary'>       
             <div className='TotalBalance'>  
-                <h1 > Total Balance <span>{formatCurrency(totalBalanceInEUR, 'EUR')}</span></h1>
+                <select className='wahl-währung' value={baseCurrency} onChange={(event) => setBaseCurrency(event.target.value as Currency)}> 
+                    <option value="EUR">EUR</option>
+                    <option value="USD">USD</option>
+                    <option value="UAH">UAH</option>
+                </select>
+                <h1 > Total Balance <span>{formatCurrency(totalBalanceInEUR / exchangeRates[baseCurrency], baseCurrency)}</span></h1>
             </div>
+            
             <div className='IuE_Card' > 
-                <h2 className='Income'>Income <span>{formatCurrency(incomeBalance, 'EUR')}</span></h2>
-                <h2 className='Expens'>Expense <span>{formatCurrency(expense, 'EUR')}</span></h2>
+                <h2 className='Income'>Income <span>{formatCurrency(incomeBalance / exchangeRates[baseCurrency], baseCurrency)}</span></h2>
+                <h2 className='Expens'>Expense <span>{formatCurrency(expense / exchangeRates[baseCurrency], baseCurrency)}</span></h2>
             </div>
         </div>
     )

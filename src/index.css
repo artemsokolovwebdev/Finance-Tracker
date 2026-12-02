@@ -6,7 +6,7 @@
 
 :root {
   --bg-main: #dceee1;
-  --bg-card: #ffffff;
+  --bg-card: white;
   --accent-green: #166534;
   --accent-green-hover: #14532d;
   --accent-blue: #2563eb;
@@ -15,7 +15,7 @@
   --expense-color: #dc2626;
   --text-main: #14281d;
   --text-muted: #5c7265;
-  --border-color: #c5dfd0;
+  --border-color: #1f4699 ;
   --shadow: 0 4px 14px rgba(20, 40, 29, 0.07);
   --shadow-hover: 0 8px 20px rgba(20, 40, 29, 0.12);
 }
@@ -110,6 +110,7 @@ body {
   text-align: center;
   box-shadow: var(--shadow);
   margin-bottom: 16px;
+  position: relative;
 }
 
 .IuE_Card {
@@ -129,11 +130,7 @@ body {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.Income:hover,
-.Expens:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-}
+
 
 .TotalBalance span,
 .Income span,
@@ -184,10 +181,10 @@ select:focus {
 }
 
 .error {
-  grid-column: 1 / -1;
-  color: var(--expense-color);
-  font-size: 13px;
-  font-weight: 500;
+  color: #dc2626;
+  border: 1px solid #fd0000;
+  padding: 10px;
+  border-radius: 10px;
 }
 
 .btn-trans {
@@ -287,6 +284,22 @@ select:focus {
   gap: 16px;
   animation: fadeInUp 0.25s ease;
 }
+.wahl-währung {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: auto;
+  margin-top: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  background-color: #ffffff;
+}
+.logo {
+  width: 80%;
+  margin: 0 auto;
+  display: block;
+}
 
 @media (max-width: 768px) {
   .App-layout {
@@ -312,5 +325,16 @@ select:focus {
 
   .filters {
     flex-direction: column;
+  }
+  .wahl-währung {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+  .logo {
+    display: block;
+    width: 40%;
+    margin: 0 auto;
   }
 }

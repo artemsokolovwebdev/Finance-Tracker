@@ -5,7 +5,7 @@ import TransactionForm from './components/TransactionForm.tsx'
 import BalanceSummary from './components/BalanceSummary.tsx'
 import {  Routes, Route, NavLink, } from 'react-router-dom';
 import Analytics from "./components/Analytics.tsx"
-import logo from './assets/Element 2.png'
+import logo from '../dist/assets/logo.png'
 
 function App() {
 // speichern der Transaktionen im localStorage verwenden von useState mit einer Funktion, um den initialen Wert zu setzen
@@ -28,8 +28,7 @@ function deleteTransaction(id: string) {
       
   <div className='App-layout'> 
     <aside className='side'>
-        <img src={logo} alt='Logo' style={{ width: '100%' }} />
-
+      <img  className='logo' src={logo} alt='Logo' />
       <nav className='side-nav'> 
         <NavLink to="/" end> Dashboard</NavLink>
         <NavLink to="analytics">Analytics</NavLink>
